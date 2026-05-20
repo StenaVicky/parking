@@ -4,11 +4,12 @@ from datetime import datetime
 
 from .models import VehicleRegistration
 from .forms import VehicleRegistrationForm
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import Group
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login as auth_login
 
-@login_required
+
 def register_vehicle(request):
     if request.method == 'POST':
         form = VehicleRegistrationForm(request.POST)
@@ -21,8 +22,22 @@ def register_vehicle(request):
     return render(request, 'register_vehicle.html', {'form': form})
 
 
-@login_required
-def  login_user
+def login_user(request):
+    if request.user.is_authenticated:
+        return redirect('parking_home')
+
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
+            auth_login(request, user)
+            next_url = request.POST.get('next') or request.GET.get('next') or 'parking_home'
+            return redirect(next_url)
+    else:
+        form = AuthenticationForm()
+
+    return render(request, 'registration/login.html', {'form': form})
+
 
 @login_required
 def register_user(request):
