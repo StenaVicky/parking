@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags static %}
+
+{% block title %}
+    Login Form
+{% endblock %}
+{% block navs %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' }">
+{% endblock %}
+
+
+{% block content %}
+<div class="login_page">
+    <div class="login_container">
+        <div class="welcome_text">
+            <h1>Welcome To The Parking System</h1>
+            <p>To Login</p>
+        </div>
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        {{ form |crispy}}
+        
+        <button type="submit" class="btn btn-primary">Login</button>
+
+    </form>
+    </div>
+    <div>
+    </div>
+    <p>Dont have an account <a href="{% url 'register_user' %}">Sign Up</a>
+    </div>
+{% endblock %}

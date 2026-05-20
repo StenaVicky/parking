@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Out{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+	<div class="col-md-8">
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title mb-3">Sign Out Vehicle</h3>
+
+				<dl class="row">
+					<dt class="col-sm-4">Vehicle</dt>
+					<dd class="col-sm-8">{{ vehicle.number_plate }}{% if vehicle.vehicle_type %} — {{ vehicle.vehicle_type }}{% endif %}</dd>
+
+					<dt class="col-sm-4">Entry Time</dt>
+					<dd class="col-sm-8">{{ start_time }}</dd>
+
+					<dt class="col-sm-4">Exit Time</dt>
+					<dd class="col-sm-8">{{ end_time }}</dd>
+
+					<dt class="col-sm-4">Duration</dt>
+					<dd class="col-sm-8">{{ duration }}</dd>
+
+					<dt class="col-sm-4">Amount Due</dt>
+					<dd class="col-sm-8"><strong class="text-danger">{{ amount_due }}</strong></dd>
+				</dl>
+
+				<form method="post" action="">
+					{% csrf_token %}
+					<input type="hidden" name="vehicle_id" value="{{ vehicle.id }}">
+					<div class="d-flex gap-2">
+						{% if amount_due and amount_due|floatformat > 0 %}
+							<button type="submit" name="action" value="pay" class="btn btn-primary">Pay & Sign Out</button>
+							<button type="submit" name="action" value="signout" class="btn btn-outline-danger">Sign Out (Mark)</button>
+						{% else %}
+							<button type="submit" name="action" value="signout" class="btn btn-danger">Sign Out</button>
+						{% endif %}
+
+						<button type="button" class="btn btn-outline-secondary" onclick="window.print()">Print Receipt</button>
+						<a href="{% url 'parking_home' %}" class="btn btn-link">Back</a>
+					</div>
+				</form>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+

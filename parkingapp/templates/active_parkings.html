@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Active Parkings{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <h3>Active Parkings</h3>
+    {% if active_parkings %}
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Number Plate</th>
+            <th>Driver</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Arrival</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for v in active_parkings %}
+          <tr>
+            <td>{{ v.number_plate }}</td>
+            <td>{{ v.driver_name }}</td>
+            <td>{{ v.vehicle_type }}</td>
+            <td>{{ v.date }}</td>
+            <td>{{ v.arrival_time }}</td>
+            <td>
+              <a class="btn btn-sm btn-primary" href="{% url 'parking_fee' v.pk %}">Fee</a>
+              <a class="btn btn-sm btn-success" href="{% url 'sign_out' v.pk %}">Sign Out</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No active parkings.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
