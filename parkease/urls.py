@@ -19,9 +19,10 @@ from django.urls import path, include
 from django.views.generic.base import RedirectView
 
 urlpatterns = [
-    path('', RedirectView.as_view(url='/users/login/', permanent=False)),
     path('admin/', admin.site.urls),
-    path('', include('parkingapp.urls')),
-    path('users/', include("django.contrib.auth.urls")),
+    path('parking', include('parkingapp.urls')),
+    # path('users/', include("django.contrib.auth.urls")),
     path('users/', include('users.urls')),
+    path('', RedirectView.as_view(url='/users/login/', permanent=False)),
+
 ]

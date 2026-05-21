@@ -24,8 +24,8 @@
             <td>{{ v.number_plate }}</td>
             <td>{{ v.driver_name }}</td>
             <td>{{ v.vehicle_type }}</td>
-            <td>{{ v.date }}</td>
-            <td>{{ v.arrival_time }}</td>
+            <td>{{ v.arrival_time|date:"Y-m-d" }}</td>  
+            <td>{{ v.arrival_time|date:"H:i" }}</td>    
             <td>
               <a class="btn btn-sm btn-primary" href="{% url 'parking_fee' v.pk %}">Fee</a>
               <a class="btn btn-sm btn-success" href="{% url 'sign_out' v.pk %}">Sign Out</a>
