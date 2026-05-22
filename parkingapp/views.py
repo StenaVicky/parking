@@ -25,6 +25,36 @@ def register_vehicle(request):
     return render(request, 'parkingapp/register_vehicle.html', {'form': form})
 
 
+# EDIT VEHICLE
+@login_required
+def edit_vehicle(request, pk):
+    vehicle = get_object_or_404(VehicleRegistration, pk=pk)
+    
+    if request.method == 'POST':
+        form = VehicleRegistrationForm(request.POST, instance=vehicle)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f'Vehicle {vehicle.number_plate} updated successfully!')
+            return redirect('active_parkings')
+    else:
+        form = VehicleRegistrationForm(instance=vehicle)
+    
+    return render(request, 'parkingapp/edit_vehicle.html', {'form': form, 'vehicle': vehicle})
+
+# DELETE VEHICLE
+@login_required
+def delete_vehicle(request, pk):
+    vehicle = get_object_or_404(VehicleRegistration, pk=pk)
+    
+    if request.method == 'POST':
+        number_plate = vehicle.number_plate
+        vehicle.delete()
+        messages.success(request, f'Vehicle {number_plate} deleted successfully!')
+        return redirect('active_parkings')
+    
+    return render(request, 'parkingapp/delete_vehicle.html', {'vehicle': vehicle})
+
+
 #  PARKING FEE CALCULATION 
 @login_required
 def parking_fee(request, pk):

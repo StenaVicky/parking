@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Vehicle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title mb-3">Edit Vehicle</h3>
+                <p class="text-muted">Editing: {{ vehicle.number_plate }}</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="driver_name" class="form-label">Driver Name</label>
+                        <input type="text" name="driver_name" class="form-control" value="{{ vehicle.driver_name }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="vehicle_type" class="form-label">Vehicle Type</label>
+                        <select name="vehicle_type" class="form-select">
+                            <option value="truck" {% if vehicle.vehicle_type == 'truck' %}selected{% endif %}>Truck</option>
+                            <option value="personal_car" {% if vehicle.vehicle_type == 'personal_car' %}selected{% endif %}>Personal Car</option>
+                            <option value="taxi" {% if vehicle.vehicle_type == 'taxi' %}selected{% endif %}>Taxi</option>
+                            <option value="coaster" {% if vehicle.vehicle_type == 'coaster' %}selected{% endif %}>Coaster</option>
+                            <option value="boda-boda" {% if vehicle.vehicle_type == 'boda-boda' %}selected{% endif %}>Boda-boda</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="number_plate" class="form-label">Number Plate</label>
+                        <input type="text" name="number_plate" class="form-control" value="{{ vehicle.number_plate }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone_number" class="form-label">Phone Number</label>
+                        <input type="text" name="phone_number" class="form-control" value="{{ vehicle.phone_number }}">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a href="{% url 'active_parkings' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

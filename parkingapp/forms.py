@@ -8,6 +8,16 @@ class VehicleRegistrationForm(forms.ModelForm):
         model = VehicleRegistration
         fields = '__all__'
 
+        widgets = {
+            'driver_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'vehicle_type': forms.Select(attrs={'class': 'form-control'}),
+            'number_plate': forms.TextInput(attrs={'class': 'form-control'}),
+            'vehicle_model': forms.TextInput(attrs={'class': 'form-control'}),
+            'color': forms.TextInput(attrs={'class': 'form-control'}),
+            'phone_number': forms.TextInput(attrs={'class': 'form-control'}),
+            'nin_number': forms.TextInput(attrs={'class': 'form-control'}),
+        }
+
     
          # Validation: Name starts with capital letter
     def clean_driver_name(self):
